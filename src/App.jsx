@@ -1,7 +1,7 @@
 // ============================================================
 // APP
 // Punto de entrada de la aplicación. Renderiza la página Inicio.
-// 👉 TODOS los estilos de la landing están en src/App.css
+// TODOS los estilos de la landing están en src/App.css
 // ============================================================
 
 import { Inicio } from "./paginas/Inicio.jsx";

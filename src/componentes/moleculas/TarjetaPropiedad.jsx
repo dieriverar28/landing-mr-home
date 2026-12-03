@@ -1,8 +1,8 @@
 // ============================================================
 // MOLÉCULA: TARJETA DE PROPIEDAD
 // Muestra la foto, la operación, los datos y el precio.
-// 👉 Los datos vienen de src/datos/propiedades.js
-// 👉 La foto se cambia en /public/fotos/
+//  Los datos vienen de src/datos/propiedades.js
+//  La foto se cambia en /public/fotos/
 // ============================================================
 
 import { Icono } from "../atomos/Icono.jsx";

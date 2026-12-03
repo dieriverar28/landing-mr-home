@@ -2,6 +2,7 @@
 
 > Fuente: `mr-propierties.jpg` (sello circular 640×640, muestreado a nivel de píxel).
 > Objetivo: landing page de propiedades + servicios de corretaje.
+> Implementación real: `src/App.css` (variables en `:root`) y `DESIGN.md` como referencia.
 
 ---
 
@@ -11,11 +12,11 @@
 |---|---|---|
 | Círculo / sello con doble anillo | Confianza, tradición, "sello de garantía" | Badges circulares, máscaras de imagen en arco, bordes finos |
 | Serif de alto contraste (M.R) | Premium, boutique, editorial | Titulares en serif grande, no sans genérica |
-| Sans espaciada en mayúsculas (PROPERTIES) | Orden, claridad, institutional | Eyebrows y labels con tracking amplio |
+| Sans espaciada en mayúsculas (PROPERTIES) | Orden, claridad, institucional | Eyebrows y labels con tracking amplio |
 | Script (tagline) | Cercanía, trato personal | Solo 1 acento script por pantalla |
 | Verde bosque + crema | Calma, naturaleza, hogar, permanencia | Fondo crema dominante, verde como tinta |
-| Iconos de línea fina | Precisión, sin ruido | Lucide/Phosphor a 1.5px de stroke |
-| Líneas divisorias horizontales | Editorial, menú de revista | Hairlines de 1px en secciones y fichas |
+| Iconos de línea fina | Precisión, sin ruido | SVG propios a 1.5 px de stroke |
+| Líneas divisorias horizontales | Editorial, menú de revista | Hairlines de 1 px en secciones y fichas |
 
 **Tono:** corredora de autor, no inmobiliaria masiva. Cálido, sobrio, con espacio en blanco.
 
@@ -25,48 +26,48 @@
 
 | Token | Hex | Rol | Contraste sobre crema |
 |---|---|---|---|
-| `--forest-950` | `#0E1E13` | Tinta principal, titulares, logo | 16.2:1 ✅ AAA |
-| `--forest-900` | `#12241A` | Superficies oscuras | 14.4:1 ✅ |
-| `--forest-800` | `#1B3223` | Botón primario, footer | 12.4:1 ✅ |
-| `--forest-700` | `#24402B` | Hover de botón | 9.8:1 ✅ |
-| `--olive-600` | `#3C5438` | Texto secundario fuerte | 7.4:1 ✅ |
-| `--olive-500` | `#4B6343` | Enlaces, iconos, texto de apoyo | 6.2:1 ✅ AA |
-| `--sage-400` | `#6E805A` | Acentos, bordes, estados | 4.0:1 ⚠️ solo ≥18px |
-| `--sage-300` | `#93A28A` | Decorativo, iconos grandes | 2.5:1 ❌ nunca texto |
-| `--sage-200` | `#C2CBB8` | Divisores sobre verde oscuro | — |
-| `--cream-50` | `#FCF9F3` | Fondo de página | — |
-| `--cream-100` | `#FAF7F1` | Fondo de sección | — |
-| `--cream-200` | `#F3EEE3` | Tarjetas, inputs | — |
-| `--cream-300` | `#E7E0D0` | Bordes fuertes, hover | — |
-| `--white` | `#FFFFFF` | Tarjetas elevadas, texto sobre verde | — |
+| `--bosque-950` | `#0E1E13` | Tinta principal, titulares, pie de página | 16.2:1 ✅ AAA |
+| `--bosque-900` | `#12241A` | Superficies oscuras, franja de compromiso | 14.4:1 ✅ |
+| `--bosque-800` | `#1B3223` | Botón primario, chip de venta | 12.4:1 ✅ |
+| `--bosque-700` | `#24402B` | Hover de botón | 9.8:1 ✅ |
+| `--oliva-600` | `#3C5438` | Texto de párrafo | 7.4:1 ✅ |
+| `--oliva-500` | `#4B6343` | Enlaces, iconos, texto de apoyo | 6.2:1 ✅ AA |
+| `--salvia-400` | `#6E805A` | Acentos decorativos, iconos | 4.0:1 ⚠️ solo ≥18 px |
+| `--salvia-300` | `#93A28A` | Decorativo sobre verde oscuro | 2.5:1 ❌ nunca texto pequeño |
+| `--salvia-200` | `#C2CBB8` | Enlaces del pie sobre verde | — |
+| `--crema-50` | `#FCF9F3` | Fondo de página | — |
+| `--crema-100` | `#FAF7F1` | Fondo de sección | — |
+| `--crema-200` | `#F3EEE3` | Hover, tarjetas | — |
+| `--crema-300` | `#E7E0D0` | Bordes fuertes | — |
+| `--blanco` | `#FFFFFF` | Tarjetas elevadas, texto sobre verde | — |
 
-**Regla 70/20/10:** 70 % crema · 20 % verde bosque · 10 % oliva/sage.
+**Regla 70/20/10:** 70 % crema · 20 % verde bosque · 10 % oliva/salvia.
 Sin negro puro (`#000`) ni azules. El verde es el único color de la marca.
 
-### CSS
+### CSS real
 
 ```css
 :root {
-  --forest-950: #0E1E13;
-  --forest-900: #12241A;
-  --forest-800: #1B3223;
-  --forest-700: #24402B;
-  --olive-600:  #3C5438;
-  --olive-500:  #4B6343;
-  --sage-400:   #6E805A;
-  --sage-300:   #93A28A;
-  --sage-200:   #C2CBB8;
-  --cream-50:   #FCF9F3;
-  --cream-100:  #FAF7F1;
-  --cream-200:  #F3EEE3;
-  --cream-300:  #E7E0D0;
+  --bosque-950: #0e1e13;
+  --bosque-900: #12241a;
+  --bosque-800: #1b3223;
+  --bosque-700: #24402b;
+  --oliva-600: #3c5438;
+  --oliva-500: #4b6343;
+  --salvia-400: #6e805a;
+  --salvia-300: #93a28a;
+  --salvia-200: #c2cbb8;
+  --crema-50: #fcf9f3;
+  --crema-100: #faf7f1;
+  --crema-200: #f3eee3;
+  --crema-300: #e7e0d0;
 
-  --bg: var(--cream-50);
-  --surface: var(--white);
-  --ink: var(--forest-950);
-  --muted: var(--olive-500);
-  --line: rgba(14, 30, 19, 0.12);
-  --line-strong: rgba(14, 30, 19, 0.24);
+  --tinta: var(--bosque-950);
+  --texto: var(--oliva-600);
+  --tenue: var(--oliva-500);
+  --linea: rgba(14, 30, 19, 0.14);
+  --linea-fuerte: rgba(14, 30, 19, 0.3);
+  --fondo: var(--crema-50);
 }
 ```
 
@@ -76,41 +77,41 @@ Sin negro puro (`#000`) ni azules. El verde es el único color de la marca.
 
 | Rol | Fuente | Pesos | Alternativa |
 |---|---|---|---|
-| Display / titulares | **Playfair Display** | 400, 500, 600 | Cormorant Garamond |
+| Display / titulares | **Playfair Display** | 400, 500, 600 + itálicas | Cormorant Garamond |
 | UI / cuerpo / labels | **Jost** | 300, 400, 500 | Montserrat |
 | Acento script | **Parisienne** | 400 | Dancing Script |
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Parisienne&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Parisienne&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 ```
 
 ### Escala (desktop → móvil)
 
 | Estilo | Tamaño | Line-height | Tracking | Uso |
 |---|---|---|---|---|
-| Display | 72 → 40 px | 1.05 | -0.02em | Hero |
-| H1 | 56 → 34 px | 1.1 | -0.02em | Título de sección |
-| H2 | 40 → 28 px | 1.15 | -0.01em | Subtítulos |
-| H3 | 24 → 20 px | 1.3 | 0 | Títulos de tarjeta |
-| Body | 17 → 16 px | 1.65 | 0 | Párrafos |
+| Display | 76 → 44 px | 1.0 | -0.025em | Hero |
+| H2 de sección | 48 → 32 px | 1.06 | -0.015em | Título de sección |
+| H3 de tarjeta | 28 → 22 px | 1.15 | 0 | Títulos de tarjeta |
+| Body | 17 → 16 px | 1.7 | 0 | Párrafos |
 | Eyebrow | 11 px | 1.2 | 0.28em uppercase | Labels sobre hairline |
-| Caption | 13 px | 1.4 | 0.04em | Metadatos (m², dorm, baños) |
+| Caption | 13 px | 1.4 | 0.02em | Metadatos (m², dorm, baños) |
 
 **Reglas**
-- Serif solo en titulares y precios. Nunca en párrafos.
-- La script se usa **máximo una vez por viewport** (tagline del hero o firma).
-- Eyebrows siempre en mayúscula con `0.28em` de tracking, precedidos de una hairline de 24 px.
+- Serif solo en titulares, precios y la firma. Nunca en párrafos.
+- La script se usa **máximo una vez por viewport** (lema del hero o firma de "Sobre mí").
+- Eyebrows siempre en mayúscula con `0.28em` de tracking, precedidos de una hairline de 28 px.
+- Textos pequeños nunca en `--salvia-400` ni `--salvia-300` (contraste insuficiente).
 
 ---
 
 ## 4. Layout
 
-- Contenedor `max-width: 1200px`, gutter `24px` móvil / `48px` desktop.
+- Contenedor `max-width: 1240px`, gutter `clamp(20px, 4.2vw, 48px)`.
 - Escala de espaciado 8 pt: `8 · 16 · 24 · 32 · 48 · 64 · 96 · 128`.
-- Ritmo vertical de sección: `96px` móvil / `128–140px` desktop.
-- Grid de 12 columnas; propiedades en 3 col (desktop) → 2 (tablet) → 1 (móvil).
+- Ritmo vertical de sección: `clamp(76px, 8.5vw, 124px)`.
+- Propiedades: **2 columnas** en escritorio (hay 2 propiedades) → 1 columna bajo 860 px.
 - **Radios:** editoriales, no "bubbly". Botones `2px`, tarjetas `4px`, pills y badges `999px`.
 - **Hairlines** de `1px var(--line)` como separadores; son parte de la identidad.
 - **Motivo circular:** imágenes en arco `border-radius: 999px 999px 4px 4px`, sellos con doble anillo, avatares redondos.
@@ -120,30 +121,31 @@ Sin negro puro (`#000`) ni azules. El verde es el único color de la marca.
 ## 5. Componentes
 
 **Botón primario**
-`background: var(--forest-800)` · texto `--cream-50` · alto `48px` · padding `0 28px` · radius `2px` · `letter-spacing: .06em` · hover `--forest-700` + `translateY(-1px)`.
+`background: var(--bosque-800)` · texto `--crema-50` · alto `52px` · padding `0 28px` · radius `2px` · `letter-spacing: .16em` · hover `--bosque-700` + `translateY(-1px)`.
 
 **Botón secundario**
-Transparente, `1px solid var(--forest-800)`, texto `--forest-800`; hover fondo `--cream-200`.
+Transparente, `1px solid var(--linea-fuerte)`, texto `--bosque-900`; hover fondo `--crema-200`.
 
 **Eyebrow**
-`— PROPIEDADES DESTACADAS` en Jost 11px, `0.28em`, color `--olive-500`.
+`— SERVICIOS` en Jost 11px, `0.28em`, color `--oliva-500`.
 
 **Tarjeta de propiedad**
-Fondo blanco, hairline, imagen 4:3 con zoom suave en hover, precio en Playfair 24px, meta en caption, chip de estado (`VENTA` / `ARRIENDO`) en mayúsculas con borde.
+Fondo blanco, hairline, imagen 4:3 con zoom suave en hover, precio en Playfair 22px, meta en caption, chip de operación (`VENTA` relleno verde / `ARRIENDO` claro) en mayúsculas.
 
 **Nav**
-Transparente sobre el hero; al hacer scroll, fondo `--cream-50` con hairline inferior. Logo a la izquierda, links al centro, CTA "Hablemos" a la derecha.
+Transparente sobre el hero; al hacer scroll, fondo `--crema-50` con blur y hairline inferior. Logo a la izquierda, links a la derecha, CTA "Hablemos" al final.
 
 **Sello de confianza**
-Círculo con doble anillo y texto en curva: "ASESORÍA · VENTA · ARRIENDO".
+La imagen real del logo (`public/marca/sello-mr-properties.jpg`) se usa como sello circular en el hero y en "Sobre mí".
 
 ---
 
 ## 6. Iconografía
 
-- Set: **Lucide** o **Phosphor**.
-- Stroke `1.5px`, tamaño `24px`, color `--olive-500` o `--forest-800`.
-- Iconos de la marca: casa, llave, apretón de manos, pin de mapa, teléfono, correo.
+- SVG propios de línea fina en `src/componentes/atomos/Icono.jsx`.
+- Stroke `1.5px`, tamaño `18–26px`, color `--oliva-500` o `--bosque-800`.
+- Iconos de la marca: casa, llave, apretón de manos, pin de mapa, teléfono, correo, WhatsApp.
+- WhatsApp se dibuja relleno para que se reconozca de inmediato.
 
 ---
 
@@ -154,13 +156,17 @@ Círculo con doble anillo y texto en curva: "ASESORÍA · VENTA · ARRIENDO".
 - Evitar: stock de agentes sonriendo con carpetas, HDR saturado, renders fríos.
 - Overlay verde `rgba(14,30,19,.15)` sobre imágenes con texto encima.
 
+> Mientras no haya fotos reales, `public/fotos/` contiene placeholders con el nombre
+> del archivo escrito encima. Reemplazar manteniendo el nombre.
+
 ---
 
 ## 8. Movimiento
 
-- Duración `200–300ms`, `ease-out`; entrada `opacity 0→1` + `translateY(8px)`.
-- Hero: una sola secuencia escalonada (eyebrow → título → CTA → imagen).
-- Hover de tarjeta: zoom de imagen `1.03` en `400ms`.
+- Duración `220ms` (`--transicion`), `ease-out`; entrada `opacity 0→1` + `translateY(18px)`.
+- Hero: una sola secuencia escalonada (eyebrow → título → bajada → botones → datos → imagen).
+- Hover de tarjeta: zoom de imagen `1.03` en `700ms`.
+- Sin animaciones de aparición al hacer scroll.
 - Respetar `prefers-reduced-motion: reduce`.
 
 ---

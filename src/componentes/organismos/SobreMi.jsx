@@ -1,7 +1,7 @@
 // ============================================================
 // ORGANISMO: SOBRE MÍ
 // Foto de la corredora, sello de la marca y presentación.
-// 👉 La foto es /public/fotos/sobre-mi.jpg
+// La foto es /public/fotos/sobre-mi.jpg
 // ============================================================
 
 import { EtiquetaSeccion } from "../atomos/EtiquetaSeccion.jsx";

@@ -1,7 +1,7 @@
 // ============================================================
 // ORGANISMO: SERVICIOS
 // Lista editorial con los cuatro servicios de la corredora.
-// 👉 Para cambiar textos o agregar servicios, edita "servicios".
+// Para cambiar textos o agregar servicios, edita "servicios".
 // ============================================================
 
 import { EtiquetaSeccion } from "../atomos/EtiquetaSeccion.jsx";

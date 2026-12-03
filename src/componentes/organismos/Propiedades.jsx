@@ -1,8 +1,8 @@
 // ============================================================
 // ORGANISMO: PROPIEDADES
 // Sección con las tarjetas de propiedades disponibles.
-// 👉 Para editar o agregar propiedades: src/datos/propiedades.js
-// 👉 Para cambiar las fotos: /public/fotos/
+// Para editar o agregar propiedades: src/datos/propiedades.js
+// Para cambiar las fotos: /public/fotos/
 // ============================================================
 
 import { EtiquetaSeccion } from "../atomos/EtiquetaSeccion.jsx";

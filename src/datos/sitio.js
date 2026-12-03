@@ -21,7 +21,7 @@ export const sitio = {
 
   correo: "contactom.rproperties@gmail.com",
 
-  // 👉 Si tienes Instagram, escribe el usuario sin "@". Si no, déjalo vacío.
+  // Si tienes Instagram, escribe el usuario sin "@". Si no, déjalo vacío.
   instagram: "",
 
   anio: 2026,

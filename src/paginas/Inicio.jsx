@@ -1,7 +1,7 @@
 // ============================================================
 // PÁGINA: INICIO
 // Orden de las secciones de la landing.
-// 👉 Para mover, quitar o agregar una sección, edita este archivo.
+// Para mover, quitar o agregar una sección, edita este archivo.
 // ============================================================
 
 import { PlantillaSitio } from "../plantillas/PlantillaSitio.jsx";

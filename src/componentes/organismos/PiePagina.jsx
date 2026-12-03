@@ -1,7 +1,7 @@
 // ============================================================
 // ORGANISMO: PIE DE PÁGINA
 // Logo, navegación, servicios, contacto y línea legal.
-// 👉 Los datos de contacto vienen de src/datos/sitio.js
+// Los datos de contacto vienen de src/datos/sitio.js
 // ============================================================
 
 import { Marca } from "../moleculas/Marca.jsx";

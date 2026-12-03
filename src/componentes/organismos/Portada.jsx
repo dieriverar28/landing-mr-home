@@ -1,8 +1,8 @@
 // ============================================================
 // ORGANISMO: PORTADA (hero)
 // Primera pantalla: título, bajada, botones y foto principal.
-// 👉 La foto principal es /public/fotos/portada.jpg
-// 👉 El sello es /public/marca/sello-mr-properties.jpg
+// La foto principal es /public/fotos/portada.jpg
+// El sello es /public/marca/sello-mr-properties.jpg
 // ============================================================
 
 import { Boton } from "../atomos/Boton.jsx";

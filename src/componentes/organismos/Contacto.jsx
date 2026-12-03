@@ -1,8 +1,8 @@
 // ============================================================
 // ORGANISMO: CONTACTO
 // Datos directos + formulario que envía el mensaje por WhatsApp.
-// 👉 El teléfono y correo se editan en src/datos/sitio.js
-// 👉 El formulario no usa servidor: abre WhatsApp con el texto listo.
+//  El teléfono y correo se editan en src/datos/sitio.js
+//  El formulario no usa servidor: abre WhatsApp con el texto listo.
 // ============================================================
 
 import { EtiquetaSeccion } from "../atomos/EtiquetaSeccion.jsx";

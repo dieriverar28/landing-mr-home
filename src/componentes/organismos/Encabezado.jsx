@@ -1,8 +1,8 @@
 // ============================================================
 // ORGANISMO: ENCABEZADO (barra de navegación fija)
 // Contiene el logo, los enlaces del menú y el botón de contacto.
-// 👉 Para cambiar los enlaces, edita la lista "enlaces".
-// 👉 El menú móvil aparece bajo los 960px de ancho.
+// Para cambiar los enlaces, edita la lista "enlaces".
+// El menú móvil aparece bajo los 960px de ancho.
 // ============================================================
 
 import { useEffect, useRef, useState } from "react";
