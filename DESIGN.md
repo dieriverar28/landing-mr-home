@@ -26,14 +26,14 @@
 
 | Token | Hex | Rol | Contraste sobre crema |
 |---|---|---|---|
-| `--bosque-950` | `#0E1E13` | Tinta principal, titulares, pie de página | 16.2:1 ✅ AAA |
-| `--bosque-900` | `#12241A` | Superficies oscuras, franja de compromiso | 14.4:1 ✅ |
-| `--bosque-800` | `#1B3223` | Botón primario, chip de venta | 12.4:1 ✅ |
-| `--bosque-700` | `#24402B` | Hover de botón | 9.8:1 ✅ |
-| `--oliva-600` | `#3C5438` | Texto de párrafo | 7.4:1 ✅ |
-| `--oliva-500` | `#4B6343` | Enlaces, iconos, texto de apoyo | 6.2:1 ✅ AA |
-| `--salvia-400` | `#6E805A` | Acentos decorativos, iconos | 4.0:1 ⚠️ solo ≥18 px |
-| `--salvia-300` | `#93A28A` | Decorativo sobre verde oscuro | 2.5:1 ❌ nunca texto pequeño |
+| `--bosque-950` | `#0E1E13` | Tinta principal, titulares, pie de página | 16.2:1  AAA |
+| `--bosque-900` | `#12241A` | Superficies oscuras, franja de compromiso | 14.4:1  |
+| `--bosque-800` | `#1B3223` | Botón primario, chip de venta | 12.4:1  |
+| `--bosque-700` | `#24402B` | Hover de botón | 9.8:1  |
+| `--oliva-600` | `#3C5438` | Texto de párrafo | 7.4:1  |
+| `--oliva-500` | `#4B6343` | Enlaces, iconos, texto de apoyo | 6.2:1  AA |
+| `--salvia-400` | `#6E805A` | Acentos decorativos, iconos | 4.0:1  solo ≥18 px |
+| `--salvia-300` | `#93A28A` | Decorativo sobre verde oscuro | 2.5:1 nunca texto pequeño |
 | `--salvia-200` | `#C2CBB8` | Enlaces del pie sobre verde | — |
 | `--crema-50` | `#FCF9F3` | Fondo de página | — |
 | `--crema-100` | `#FAF7F1` | Fondo de sección | — |
@@ -173,7 +173,7 @@ La imagen real del logo (`public/marca/sello-mr-properties.jpg`) se usa como sel
 
 ## 9. Do / Don't
 
-| ✅ Sí | ❌ No |
+|  Sí |  No |
 |---|---|
 | Crema como fondo dominante | Fondos blancos fríos o grises |
 | Serif grande con mucho aire | Sans bold en titulares |

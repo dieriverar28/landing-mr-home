@@ -113,7 +113,7 @@ Cada propiedad es un objeto. Para agregar una tercera, copia un objeto completo 
 }
 ```
 
-> ⚠️ **Datos de ejemplo:** los dormitorios, baños y metros cuadrados son valores
+>  **Datos de ejemplo:** los dormitorios, baños y metros cuadrados son valores
 > referenciales. Reemplázalos por los reales antes de publicar.
 > El precio está como **"Consultar valor"** para no inventar cifras.
 
