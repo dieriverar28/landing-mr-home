@@ -26,7 +26,7 @@ export const propiedades = [
     dormitorios: 2,
     banos: 1,
     superficie: 48, // metros cuadrados
-    foto: "/fotos/departamento-independencia.jpg",
+    foto: "fotos/departamento-independencia.jpg",
     fotoAlt:
       "Departamento en arriendo en Independencia, Santiago de Chile",
   },
@@ -43,7 +43,7 @@ export const propiedades = [
     dormitorios: 3,
     banos: 2,
     superficie: 92,
-    foto: "/fotos/casa-san-joaquin.jpg",
+    foto: "fotos/casa-san-joaquin.jpg",
     fotoAlt: "Casa en venta en San Joaquín, Santiago de Chile",
   },
 ];

@@ -69,7 +69,7 @@ export function Portada() {
           <figure className="portada__marco">
             <img
               className="portada__imagen"
-              src="/fotos/portada.jpg"
+              src="fotos/portada.jpg"
               alt="Interior luminoso de una propiedad en Santiago de Chile"
               width="1200"
               height="1500"
@@ -80,7 +80,7 @@ export function Portada() {
 
           <img
             className="portada__sello"
-            src="/marca/sello-mr-properties.jpg"
+            src="marca/sello-mr-properties.jpg"
             alt="Sello de M.R Properties"
             width="136"
             height="136"
