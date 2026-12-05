@@ -130,7 +130,7 @@ Transparente, `1px solid var(--linea-fuerte)`, texto `--bosque-900`; hover fondo
 `— SERVICIOS` en Jost 11px, `0.28em`, color `--oliva-500`.
 
 **Tarjeta de propiedad**
-Fondo blanco, hairline, imagen 4:3 con zoom suave en hover, precio en Playfair 22px, meta en caption, chip de operación (`VENTA` relleno verde / `ARRIENDO` claro) en mayúsculas.
+Fondo blanco, hairline, imagen 4:3 con zoom suave en hover, precios en Playfair 22px (uno o varios, con etiqueta pequeña en Jost cuando son dos), meta en caption, características como chips pill con borde, chip de operación (`VENTA` / `ARRIENDO Y VENTA` relleno verde / `ARRIENDO` claro) en mayúsculas.
 
 **Nav**
 Transparente sobre el hero; al hacer scroll, fondo `--crema-50` con blur y hairline inferior. Logo a la izquierda, links a la derecha, CTA "Hablemos" al final.
@@ -156,8 +156,20 @@ La imagen real del logo (`public/marca/sello-mr-properties.jpg`) se usa como sel
 - Evitar: stock de agentes sonriendo con carpetas, HDR saturado, renders fríos.
 - Overlay verde `rgba(14,30,19,.15)` sobre imágenes con texto encima.
 
-> Mientras no haya fotos reales, `public/fotos/` contiene placeholders con el nombre
-> del archivo escrito encima. Reemplazar manteniendo el nombre.
+> Las propiedades ya tienen sus fotos reales en `public/fotos/<propiedad>/`.
+> La portada del hero y la foto de "Sobre mí" siguen siendo placeholders:
+> reemplazar `portada.jpg` y `sobre-mi.jpg` manteniendo el nombre.
+
+---
+
+## 7B. Galería de fotos
+
+- Se abre al hacer clic en la foto de una tarjeta de propiedad.
+- Fondo verde bosque al 95 % con blur; la foto se muestra completa (`object-fit: contain`).
+- Flechas laterales con los colores del botón primario (`--bosque-800` / `--bosque-700`).
+- Contador `01 / 10` en Playfair itálica y enlace directo a WhatsApp.
+- Teclado: `←` `→` recorren, `Escape` cierra, `Tab` queda dentro del diálogo.
+- El foco vuelve a la tarjeta al cerrar y el scroll del fondo se bloquea.
 
 ---
 

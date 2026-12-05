@@ -1,7 +1,7 @@
 // ============================================================
 // ORGANISMO: CONTACTO
 // Datos directos + formulario que envía el mensaje por WhatsApp.
-//  El teléfono y correo se editan en src/datos/sitio.js
+//  El teléfono, correo y redes se editan en src/datos/sitio.js
 //  El formulario no usa servidor: abre WhatsApp con el texto listo.
 // ============================================================
 
@@ -86,6 +86,20 @@ export function Contacto() {
               icono="correo"
               etiqueta="Correo"
               valor={sitio.correo}
+            />
+            <EnlaceContacto
+              href={sitio.instagram}
+              externo
+              icono="instagram"
+              etiqueta="Instagram"
+              valor={`@${sitio.instagramUsuario}`}
+            />
+            <EnlaceContacto
+              href={sitio.facebook}
+              externo
+              icono="facebook"
+              etiqueta="Facebook"
+              valor={sitio.nombre}
             />
             <EnlaceContacto
               href="#propiedades"

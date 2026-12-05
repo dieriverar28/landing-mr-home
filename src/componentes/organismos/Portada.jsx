@@ -69,7 +69,7 @@ export function Portada() {
           <figure className="portada__marco">
             <img
               className="portada__imagen"
-              src="fotos/portada.jpg"
+              src="fotos/portada.webp"
               alt="Interior luminoso de una propiedad en Santiago de Chile"
               width="1200"
               height="1500"

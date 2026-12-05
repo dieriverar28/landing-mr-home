@@ -8,8 +8,9 @@
    3. Botones                10. Portada
    4. Enlaces                11. Franja de confianza
    5. Accesibilidad          12. Propiedades
-   6. Marca                  13. Servicios
-   7. Datos con icono        14. Franja de compromiso
+   6. Marca                  12B. Galería de fotos
+   7. Datos con icono        13. Servicios
+                             14. Franja de compromiso
                              15. Sobre mí
                              16. Contacto
                              17. Pie de página
@@ -858,7 +859,24 @@ body.menu-abierto {
 .rejilla-propiedades {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: clamp(24px, 3vw, 40px);
+}
+
+.propiedades__acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: clamp(36px, 4.5vw, 56px);
+  text-align: center;
+}
+
+.propiedades__acciones-texto {
+  color: var(--tenue);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .tarjeta-propiedad {
@@ -882,16 +900,77 @@ body.menu-abierto {
   transform: translateY(-2px);
 }
 
-.tarjeta-propiedad:focus-within {
-  outline: 2px solid var(--oliva-500);
-  outline-offset: 3px;
-}
-
 .tarjeta-propiedad__foto {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--crema-200);
+}
+
+.tarjeta-propiedad__abrir {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: zoom-in;
+}
+
+.tarjeta-propiedad__abrir:focus-visible {
+  outline: 2px solid var(--oliva-500);
+  outline-offset: -4px;
+}
+
+.tarjeta-propiedad__contador-fotos {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 2px;
+  background: rgba(14, 30, 19, 0.72);
+  color: var(--crema-50);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tarjeta-propiedad__pista {
+  position: absolute;
+  right: 0;
+  bottom: 18px;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 10px 16px;
+  border-radius: 2px;
+  background: rgba(250, 247, 241, 0.96);
+  color: var(--bosque-900);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+}
+
+.tarjeta-propiedad__abrir:hover .tarjeta-propiedad__pista,
+.tarjeta-propiedad__abrir:focus-visible .tarjeta-propiedad__pista {
+  opacity: 1;
+  transform: none;
 }
 
 .tarjeta-propiedad__imagen {
@@ -920,6 +999,11 @@ body.menu-abierto {
 }
 
 .etiqueta-operacion--venta {
+  background: var(--bosque-800);
+  color: var(--crema-50);
+}
+
+.etiqueta-operacion--arriendo-y-venta {
   background: var(--bosque-800);
   color: var(--crema-50);
 }
@@ -964,14 +1048,38 @@ body.menu-abierto {
   margin-top: 18px;
 }
 
+.caracteristicas-propiedad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.caracteristicas-propiedad li {
+  padding: 6px 12px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: var(--crema-100);
+  color: var(--texto);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+}
+
 .tarjeta-propiedad__pie {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px 16px;
   margin-top: auto;
   padding-top: 20px;
   border-top: 1px solid var(--linea);
+}
+
+.tarjeta-propiedad__precios {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .tarjeta-propiedad__precio {
@@ -981,22 +1089,245 @@ body.menu-abierto {
   line-height: 1.2;
 }
 
+.tarjeta-propiedad__precio-etiqueta {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--oliva-500);
+  font-family: var(--fuente-texto);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tarjeta-propiedad__nota-precio {
+  color: var(--tenue);
+  font-family: var(--fuente-texto);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.tarjeta-propiedad__enlace {
+  margin-left: auto;
+}
+
 .tarjeta-propiedad__periodo {
   color: var(--tenue);
   font-family: var(--fuente-texto);
   font-size: 0.75rem;
 }
 
-/* El enlace cubre toda la tarjeta para que sea fácil de tocar */
-.tarjeta-propiedad__enlace {
-  position: static;
+/* ============================================================
+   12B. GALERÍA DE FOTOS (CARRUSEL)
+   Se abre al hacer clic en la foto de una tarjeta.
+   Las flechas usan los mismos colores que los botones.
+   ============================================================ */
+
+body.galeria-abierta {
+  overflow: hidden;
 }
 
-.tarjeta-propiedad__enlace::after {
-  content: "";
-  position: absolute;
+body.galeria-abierta .whatsapp-flotante {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.galeria {
+  position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 40px);
+  background: rgba(14, 30, 19, 0.95);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  overscroll-behavior: contain;
+}
+
+.galeria__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(1120px, 100%);
+  max-height: 100%;
+  color: var(--crema-50);
+  animation: galeria-entra 260ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes galeria-entra {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.galeria__cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.galeria__comuna {
+  color: var(--salvia-300);
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.galeria__titulo {
+  margin-top: 6px;
+  color: var(--crema-50);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  line-height: 1.15;
+}
+
+.galeria__cerrar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(250, 247, 241, 0.35);
+  border-radius: var(--radio-boton);
+  background: transparent;
+  color: var(--crema-50);
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    border-color var(--transicion),
+    color var(--transicion);
+}
+
+.galeria__cerrar:hover {
+  border-color: var(--crema-50);
+  background: var(--crema-50);
+  color: var(--bosque-900);
+}
+
+.galeria__visor {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  height: min(66vh, 660px);
+  padding-inline: clamp(52px, 6vw, 76px);
+}
+
+.galeria__imagen {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(66vh, 660px);
+  border-radius: var(--radio);
+  background: var(--bosque-900);
+  object-fit: contain;
+  animation: galeria-imagen 220ms ease both;
+}
+
+@keyframes galeria-imagen {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.galeria__flecha {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid rgba(250, 247, 241, 0.18);
+  border-radius: var(--radio-boton);
+  background: var(--bosque-800);
+  color: var(--crema-50);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background-color var(--transicion),
+    transform var(--transicion);
+}
+
+.galeria__flecha:hover {
+  background: var(--bosque-700);
+}
+
+.galeria__flecha:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.galeria__flecha--izquierda {
+  left: 0;
+}
+
+.galeria__flecha--izquierda svg {
+  transform: scaleX(-1);
+}
+
+.galeria__flecha--derecha {
+  right: 0;
+}
+
+.galeria__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.galeria__contador {
+  color: var(--crema-50);
+  font-family: var(--fuente-titulo);
+  font-size: 1.125rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+.galeria__contador span {
+  color: var(--salvia-300);
+  font-family: var(--fuente-texto);
+  font-size: 0.8125rem;
+  font-style: normal;
+  letter-spacing: 0.1em;
+}
+
+.galeria__consulta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--crema-50);
+  font-size: 0.7188rem;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color var(--transicion);
+}
+
+.galeria__consulta svg {
+  transition: transform var(--transicion);
+}
+
+.galeria__consulta:hover {
+  color: var(--blanco);
+}
+
+.galeria__consulta:hover svg {
+  transform: translateX(4px);
 }
 
 /* ============================================================
@@ -1585,6 +1916,38 @@ body.menu-abierto {
 }
 
 @media (max-width: 760px) {
+  .galeria {
+    padding: 14px;
+  }
+
+  .galeria__visor {
+    height: min(60vh, 520px);
+    padding-inline: 50px;
+  }
+
+  .galeria__imagen {
+    max-height: min(60vh, 520px);
+  }
+
+  .galeria__flecha {
+    width: 44px;
+    height: 44px;
+  }
+
+  .galeria__cerrar {
+    width: 42px;
+    height: 42px;
+  }
+
+  .galeria__pie {
+    gap: 12px;
+  }
+
+  .galeria__consulta {
+    font-size: 0.6563rem;
+    letter-spacing: 0.1em;
+  }
+
   .servicio {
     grid-template-columns: 40px minmax(0, 1fr) 24px;
     row-gap: 8px;
@@ -1596,6 +1959,40 @@ body.menu-abierto {
 
   .formulario-contacto__campos {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  /* En pantallas angostas, las dos etiquetas de la foto deben caber juntas */
+  .etiqueta-operacion {
+    top: 12px;
+    left: 12px;
+    padding: 6px 9px;
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+  }
+
+  .tarjeta-propiedad__contador-fotos {
+    top: 12px;
+    right: 12px;
+    gap: 4px;
+    padding: 6px 8px;
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+  }
+
+  .galeria__visor {
+    height: min(56vh, 460px);
+    padding-inline: 46px;
+  }
+
+  .galeria__imagen {
+    max-height: min(56vh, 460px);
+  }
+
+  .galeria__flecha {
+    width: 40px;
+    height: 40px;
   }
 }
 

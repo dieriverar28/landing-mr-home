@@ -21,8 +21,10 @@ export const sitio = {
 
   correo: "contactom.rproperties@gmail.com",
 
-  // Si tienes Instagram, escribe el usuario sin "@". Si no, déjalo vacío.
-  instagram: "",
+  // Redes sociales: URL completa de cada perfil.
+  instagram: "https://www.instagram.com/miss.properties/",
+  instagramUsuario: "miss.properties", // solo para mostrar "@miss.properties"
+  facebook: "https://www.facebook.com/profile.php?id=61595740748117&locale=es_LA",
 
   anio: 2026,
 };

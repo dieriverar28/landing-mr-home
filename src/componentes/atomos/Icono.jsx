@@ -4,7 +4,7 @@
 // Para usar uno: <Icono nombre="casa" tamano={20} />
 // Nombres disponibles: casa, llave, manos, pin, cama, bano,
 // regla, flecha, whatsapp, correo, telefono, menu, cerrar,
-// instagram.
+// instagram, facebook, camara.
 // ============================================================
 
 const trazos = {
@@ -70,6 +70,12 @@ const trazos = {
       <path d="m13 6 6 6-6 6" />
     </>
   ),
+  camara: (
+    <>
+      <path d="M14.5 4h-5L8 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4l-1.5-2Z" />
+      <circle cx="12" cy="13" r="3.5" />
+    </>
+  ),
   correo: (
     <>
       <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -98,6 +104,9 @@ const trazos = {
       <circle cx="12" cy="12" r="4" />
       <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none" />
     </>
+  ),
+  facebook: (
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
   ),
 };
 

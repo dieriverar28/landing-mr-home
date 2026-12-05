@@ -41,6 +41,7 @@ src/
 │       ├── Portada.jsx
 │       ├── FranjaConfianza.jsx
 │       ├── Propiedades.jsx
+│       ├── GaleriaPropiedad.jsx   Carrusel de fotos
 │       ├── Servicios.jsx
 │       ├── FranjaCompromiso.jsx
 │       ├── SobreMi.jsx
@@ -70,21 +71,26 @@ src/
 
 ### 1. Fotos de las propiedades
 
-Están en `public/fotos/`:
+Cada propiedad tiene su propia carpeta dentro de `public/fotos/`:
 
-| Archivo | Dónde se usa | Tamaño sugerido |
+| Carpeta / archivo | Contenido | Dónde se usa |
 |---|---|---|
-| `portada.jpg` | Foto grande del hero | 1200 × 1500 (vertical) |
-| `departamento-independencia.jpg` | Tarjeta del departamento | 1600 × 1200 (horizontal) |
-| `casa-san-joaquin.jpg` | Tarjeta de la casa | 1600 × 1200 (horizontal) |
-| `sobre-mi.jpg` | Foto de la sección "Sobre mí" | 1200 × 1500 (vertical) |
+| `public/fotos/departamento-independencia/` | `01.jpg` … `10.jpg` | Tarjeta y carrusel del departamento |
+| `public/fotos/casa-san-joaquin/` | `01.jpg` … `10.jpg` | Tarjeta y carrusel de la casa |
+| `public/fotos/portada.jpg` | Foto grande | Portada (hero) |
+| `public/fotos/sobre-mi.jpg` | Retrato | Sección "Sobre mí" |
 
-**La forma más simple:** reemplaza cada archivo por tu foto **manteniendo el mismo nombre**.
-Si prefieres otros nombres, cambia la ruta en:
+**Para cambiar las fotos:** reemplaza los archivos manteniendo los nombres
+(`01.jpg` … `10.jpg`). Si agregas o quitas fotos, actualiza el arreglo `fotos`
+en `src/datos/propiedades.js`.
 
-- `src/datos/propiedades.js` → campo `foto` de cada propiedad.
-- `src/componentes/organismos/Portada.jsx` → `src="/fotos/portada.jpg"`.
-- `src/componentes/organismos/SobreMi.jsx` → `src="/fotos/sobre-mi.jpg"`.
+Cada propiedad tiene dos campos de imagen:
+
+- `portada`: la foto que se ve en la tarjeta.
+- `fotos`: todas las imágenes del carrusel, en el orden en que se recorren.
+
+Al hacer clic en la foto de una tarjeta se abre el carrusel. Se puede recorrer
+con las flechas, con el teclado (`←` `→`) y se cierra con `Escape` o la ✕.
 
 El sello circular está en `public/marca/sello-mr-properties.jpg`.
 Si tienes una versión PNG con fondo transparente, reemplázala manteniendo el nombre.
@@ -98,26 +104,39 @@ Cada propiedad es un objeto. Para agregar una tercera, copia un objeto completo 
 ```js
 {
   id: "casa-nunoa",
-  operacion: "Venta",        // "Arriendo" o "Venta"
+  operacion: "Venta",        // "Arriendo", "Venta" o "Arriendo y venta"
   tipo: "Casa",
   comuna: "Ñuñoa",
   titulo: "Casa en Ñuñoa",
   descripcion: "Texto breve para la tarjeta.",
-  precio: "$ 000.000",       // o "Consultar valor"
-  periodo: "",               // "mes" para arriendo, "" para venta
+  precios: [
+    // Una sola entrada si es solo venta; dos si es arriendo y venta.
+    { etiqueta: "Venta", valor: "UF 4.800", detalle: "" },
+  ],
+  notaPrecio: "Gastos comunes $45.000 · 1 mes de garantía", // opcional
   dormitorios: 3,
   banos: 2,
-  superficie: 90,
-  foto: "/fotos/casa-nunoa.jpg",
+  superficie: 90,            // si no hay dato, borra esta línea
+  // Si hay dos superficies (casa y terreno), usa en su lugar:
+  // superficies: ["Casa 52 m²", "Terreno 97 m²"],
+  caracteristicas: [         // etiquetas bajo los datos; puede quedar []
+    "Cocina integrada",
+    "Estacionamiento incluido",
+  ],
+  portada: "fotos/casa-nunoa/01.jpg",
   fotoAlt: "Casa en venta en Ñuñoa",
+  fotos: [
+    "fotos/casa-nunoa/01.jpg",
+    "fotos/casa-nunoa/02.jpg",
+  ],
 }
 ```
 
->  **Datos de ejemplo:** los dormitorios, baños y metros cuadrados son valores
-> referenciales. Reemplázalos por los reales antes de publicar.
-> El precio está como **"Consultar valor"** para no inventar cifras.
+> ⚠️ **Datos de la casa en San Joaquín:** dormitorios, baños y metros cuadrados
+> siguen siendo referenciales. Reemplázalos por los reales antes de publicar.
+> Los datos y precios del departamento de Independencia ya están confirmados.
 
-### 3. Teléfono, correo y WhatsApp
+### 3. Teléfono, correo, WhatsApp y redes
 
 Archivo: **`src/datos/sitio.js`**
 
@@ -126,8 +145,13 @@ telefonoVisible: "+56 9 3513 1053",
 telefonoEnlace: "+56935131053",
 whatsapp: "56935131053",   // sin + ni espacios
 correo: "contactom.rproperties@gmail.com",
-instagram: "",             // usuario sin "@"; vacío = no se muestra
+instagram: "https://www.instagram.com/miss.properties/",
+instagramUsuario: "miss.properties",
+facebook: "https://www.facebook.com/profile.php?id=61595740748117&locale=es_LA",
 ```
+
+El Instagram se usa en la sección **Contacto** y en el botón **"Ver más"** que
+aparece bajo las tarjetas de propiedades. El Facebook aparece en **Contacto**.
 
 El formulario **no usa servidor**: arma el mensaje y abre WhatsApp con el texto listo
 para que la persona lo revise y lo envíe.
@@ -159,8 +183,8 @@ La paleta y las reglas de diseño están documentadas en **`DESIGN.md`**.
 
 ## Pendientes antes de publicar
 
-1. Reemplazar las 4 fotos placeholder de `public/fotos/`.
-2. Revisar dormitorios, baños y metros cuadrados en `src/datos/propiedades.js`.
-3. Confirmar precios (hoy dicen "Consultar valor").
-4. Agregar Instagram si corresponde (`src/datos/sitio.js`).
-5. Reemplazar el sello si tienes una versión en alta resolución.
+1. Revisar los recortes de las fotos de tarjeta (se puede cambiar `portada`).
+2. Revisar dormitorios, baños y metros cuadrados de la casa en `src/datos/propiedades.js`.
+3. Confirmar el precio de la casa en San Joaquín (sigue en "Consultar valor").
+4. Reemplazar el sello si tienes una versión en alta resolución.
+5. Reemplazar las fotos de `portada.jpg` y `sobre-mi.jpg` (siguen siendo placeholder).
